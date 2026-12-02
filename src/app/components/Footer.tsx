@@ -1,77 +1,49 @@
 import { ArrowUpRight } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
 
 import { site } from '../../data/site'
 import { Lines, Magnetic, Reveal } from './motion'
-import { useLocalTime } from './Nav'
 
 export function Footer() {
-  const time = useLocalTime()
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
-  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
-  const [error, setError] = useState('')
-
-  async function submit(e: FormEvent) {
-    e.preventDefault()
-    setState('sending')
-    try {
-      const response = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(form) })
-      const body = await response.json() as { error?: string }
-      if (!response.ok) throw new Error(body.error ?? 'Could not submit. Try again.')
-      setState('done')
-    } catch (error) {
-      setState('error')
-      setError(error instanceof Error ? error.message : 'Could not submit. Try again.')
-    }
-  }
-
-  const field = 'h-14 w-full rounded-control border border-line-strong bg-transparent px-5 text-[15px] placeholder:text-faint transition-colors focus:border-fg focus:outline-none'
-
   return (
     <footer id="contact" className="mt-32 border-t border-line sm:mt-44">
       <div className="mx-auto max-w-[1400px] px-5 py-20 sm:px-8 sm:py-28">
         <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-24">
           <div>
-            <Lines as="h2" className="font-display text-[clamp(48px,8vw,120px)]" lines={['Let’s make', <>something <span className="text-accent">good</span></>]} />
+            <Lines
+              as="h2"
+              className="font-display text-[clamp(44px,8vw,112px)]"
+              lines={['Parlons de', <>votre <span className="text-accent">équipe</span></>]}
+            />
             <Reveal delay={0.2} className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
               <Magnetic>
-                <a href={`mailto:${site.email}`} className="inline-flex h-14 items-center gap-2 rounded-[16px] bg-fg px-7 text-[16px] font-medium text-bg transition-colors hover:bg-[#2b2925]">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="inline-flex h-14 items-center gap-2 rounded-[16px] bg-fg px-7 text-[16px] font-medium text-bg transition-colors hover:bg-accent"
+                >
                   {site.email}
                   <ArrowUpRight className="size-4" />
                 </a>
               </Magnetic>
               <p className="text-[14px] text-muted">
-                {site.available ? 'Taking on projects for next quarter' : 'Fully booked at the moment'}
+                {site.available ? 'Disponible immédiatement' : 'Indisponible pour le moment'}
               </p>
             </Reveal>
           </div>
 
           <Reveal delay={0.15}>
-            {state === 'done' ? (
-              <div className="flex h-full min-h-[320px] flex-col justify-center rounded-card bg-surface-2/60 p-8">
-                <p className="font-display text-[36px]">Thank you</p>
-                <p className="mt-2 text-[15px] text-muted">Demo complete. Your message was validated, but was not saved or sent.</p>
-              </div>
-            ) : (
-              <form onSubmit={submit} className="flex flex-col gap-3">
-                <p className="text-[13px] text-muted">Demo form. Messages are not saved or sent.</p>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <input required placeholder="Your name" className={field} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-                  <input required type="email" placeholder="Email" className={field} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+            <dl className="divide-y divide-line border-y border-line text-[14.5px]">
+              {[
+                ['Téléphone', <a key="t" href={`tel:${site.phoneHref}`} className="link-draw">{site.phone}</a>],
+                ['Adresse', site.address],
+                ['Mobilité', site.mobility],
+                ['Langues', 'Français B2 · Anglais B2 · Italien A1'],
+              ].map(([label, value]) => (
+                <div key={String(label)} className="grid grid-cols-[100px_1fr] gap-4 py-4">
+                  <dt className="text-muted">{label}</dt>
+                  <dd className="text-fg/90">{value}</dd>
                 </div>
-                <textarea
-                  required
-                  placeholder="A few words about the project"
-                  className={`${field} h-auto min-h-[140px] resize-none py-4`}
-                  value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
-                />
-                <button type="submit" disabled={state === 'sending'} className="h-14 rounded-control border border-fg text-[15px] font-medium transition-colors hover:bg-fg hover:text-bg disabled:opacity-50">
-                  Send
-                </button>
-                {state === 'error' && <p className="text-[13px] text-accent">{error}</p>}
-              </form>
-            )}
+              ))}
+            </dl>
           </Reveal>
         </div>
 
@@ -85,10 +57,10 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          <p className="text-faint sm:text-center">
-            {site.location}, {time}
+          <p className="text-faint sm:text-center">{site.location}</p>
+          <p className="text-faint sm:text-right">
+            © {new Date().getFullYear()} {site.name}
           </p>
-          <p className="text-faint sm:text-right">© {new Date().getFullYear()} {site.name}</p>
         </div>
       </div>
     </footer>

@@ -7,7 +7,6 @@ import { Nav } from './components/Nav'
 import { Preloader } from './components/Preloader'
 import { About } from './pages/About'
 import { Home } from './pages/Home'
-import { Work } from './pages/Work'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -37,8 +36,7 @@ function Pages() {
       >
         <Routes location={location}>
           <Route index element={<Home />} />
-          <Route path="work/:slug" element={<Work />} />
-          <Route path="about" element={<About />} />
+          <Route path="parcours" element={<About />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </motion.main>

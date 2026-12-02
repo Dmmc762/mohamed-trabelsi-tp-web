@@ -6,15 +6,15 @@
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, sans-serif;
 
-  --color-bg: #f2efe9;
-  --color-surface: #f8f6f1;
-  --color-surface-2: #e9e5dd;
-  --color-line: #ddd8ce;
-  --color-line-strong: #c9c3b7;
-  --color-fg: #141311;
-  --color-muted: #6a665e;
-  --color-faint: #9c978d;
-  --color-accent: #2f3bff;
+  --color-bg: #0a0c0f;
+  --color-surface: #101319;
+  --color-surface-2: #161a21;
+  --color-line: #1e232b;
+  --color-line-strong: #2d3542;
+  --color-fg: #edf0f5;
+  --color-muted: #98a1af;
+  --color-faint: #69717e;
+  --color-accent: #34d399;
 
   --radius-control: 14px;
   --radius-card: 24px;
@@ -56,7 +56,7 @@
   }
   html {
     background: var(--color-bg);
-    color-scheme: light;
+    color-scheme: dark;
     overscroll-behavior-y: none;
   }
   body {
@@ -82,8 +82,8 @@
     outline-offset: 3px;
   }
   ::selection {
-    background: var(--color-fg);
-    color: var(--color-bg);
+    background: var(--color-accent);
+    color: #06110c;
   }
   img {
     user-select: none;
@@ -106,14 +106,6 @@
   font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 0.95;
-}
-
-@utility font-display-wide {
-  font-family: var(--font-display);
-  font-variation-settings: 'opsz' 96, 'wdth' 112;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 0.92;
 }
 
 @utility text-balance {
@@ -140,9 +132,8 @@
   overflow: hidden;
 }
 
-/* Film grain over the hero's colour field. */
+/* Fine grain over the hero's colour field, kept low so the dark canvas stays dark. */
 @utility grain {
-  opacity: 0.22;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.3 0 0 0 0 0.3 0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.85 0 0 0 0 0.9 0 0 0 0 0.95 0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
