@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 
 import { site } from '../../data/site'
-import { buildMailto, CONTACT_FIELDS, sendContact, validateContact } from '../lib/contact-form.js'
+import { buildMailto, sendContact, validateContact } from '../lib/contact-form.js'
 import { cx } from '../lib/cx'
 
 type Values = { name: string; email: string; message: string }
@@ -10,7 +10,7 @@ type Errors = Partial<Record<keyof Values, string>>
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 const EMPTY: Values = { name: '', email: '', message: '' }
-const FIELDS: (keyof Values)[] = [...CONTACT_FIELDS]
+const FIELDS: (keyof Values)[] = ['name', 'email', 'message']
 
 const LABELS: Record<keyof Values, string> = {
   name: 'Nom',
@@ -25,11 +25,6 @@ function inputClass(invalid: boolean) {
   )
 }
 
-/**
- * Contact form checked in the browser and sent to /api/contact. The Worker
- * forwards the message by e-mail. If sending fails, the visitor gets a mailto
- * link as a fallback.
- */
 export function ContactForm() {
   const [values, setValues] = useState<Values>(EMPTY)
   const [errors, setErrors] = useState<Errors>({})
@@ -119,7 +114,7 @@ export function ContactForm() {
         {field('name', 'name')}
         {field('email', 'email')}
         {field('message', undefined, 5)}
-        {/* Honeypot: hidden from people and screen readers, bots tend to fill it. */}
+
         <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
           <label htmlFor="contact-website">Site web</label>
           <input

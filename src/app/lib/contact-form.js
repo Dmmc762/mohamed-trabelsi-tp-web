@@ -1,20 +1,10 @@
-// Formulaire de contact : validation côté client et envoi vers /api/contact.
-// Ce fichier est du JavaScript pur, utilisé par le composant ContactForm.
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
-/** @type {Array<'name' | 'email' | 'message'>} */
-export const CONTACT_FIELDS = ['name', 'email', 'message']
-
 export const LIMITS = { name: { min: 2, max: 80 }, email: { max: 200 }, message: { min: 10, max: 2000 } }
 
-/**
- * Valide les trois champs du formulaire.
- * @param {{ name?: string, email?: string, message?: string }} values
- * @returns {{ name?: string, email?: string, message?: string }} les messages d'erreur, par champ
- */
 export function validateContact(values) {
-  /** @type {{ name?: string, email?: string, message?: string }} */
+
   const errors = {}
   const name = (values.name ?? '').trim()
   const email = (values.email ?? '').trim()
@@ -32,11 +22,6 @@ export function validateContact(values) {
   return errors
 }
 
-/**
- * Prépare le lien mailto: de secours si l'envoi échoue.
- * @param {string} to
- * @param {{ name?: string, email?: string, message?: string }} values
- */
 export function buildMailto(to, values) {
   const name = (values.name ?? '').trim()
   const email = (values.email ?? '').trim()
@@ -46,11 +31,6 @@ export function buildMailto(to, values) {
   )}`
 }
 
-/**
- * Envoie le message au Worker. Renvoie ok: true si le serveur a accepté le message.
- * @param {{ name: string, email: string, message: string, website?: string, elapsed?: number }} payload
- * @returns {Promise<{ ok: boolean, error?: string }>}
- */
 export async function sendContact(payload) {
   try {
     const res = await fetch('/api/contact', {

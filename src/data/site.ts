@@ -1,4 +1,3 @@
-// Toute l'information du portfolio vit ici. Les pages lisent ce fichier.
 
 export const site = {
   name: 'Mohamed Trabelsi',

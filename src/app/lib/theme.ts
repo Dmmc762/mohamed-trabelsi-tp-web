@@ -9,7 +9,6 @@ function currentTheme(): Theme {
   return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
 }
 
-/** Reads the theme set by the inline script in index.html and keeps it in sync. */
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(currentTheme)
 
@@ -19,7 +18,6 @@ export function useTheme() {
     try {
       localStorage.setItem(STORAGE_KEY, theme)
     } catch {
-      // Storage can be blocked (private mode): the theme still applies for this visit.
     }
   }, [theme])
 

@@ -23,7 +23,6 @@ export function Nav() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Close the mobile menu on route change.
   useEffect(() => {
     setOpen(false)
   }, [location.pathname, location.hash])
@@ -51,7 +50,6 @@ export function Nav() {
           {site.name}
         </Link>
 
-        {/* Desktop nav */}
         <nav className="hidden items-center gap-5 md:flex">
           {items.map(({ to, label }) => (
             <a key={to} href={to} className="link-draw text-[14px] text-muted transition-colors hover:text-fg">
@@ -62,7 +60,6 @@ export function Nav() {
           <span className="text-[13px] text-faint">Tunis</span>
         </nav>
 
-        {/* Mobile toggle */}
         <button
           type="button"
           aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
@@ -75,7 +72,6 @@ export function Nav() {
         </button>
       </div>
 
-      {/* Mobile menu: inert when closed so links stay out of the tab order */}
       <div
         id="menu-mobile"
         inert={!open}

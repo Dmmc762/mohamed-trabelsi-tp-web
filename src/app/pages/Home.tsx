@@ -13,7 +13,7 @@ const ease = [0.22, 1, 0.36, 1] as const
 export function Home() {
   return (
     <>
-      {/* Hero */}
+
       <section id="accueil" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden scroll-mt-20">
         <HeroField />
         <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-10 pt-28 sm:px-8 sm:pb-14">
@@ -109,7 +109,6 @@ export function Home() {
         </div>
       </section>
 
-      {/* Marquee */}
       <div className="overflow-hidden border-y border-line py-5" aria-hidden>
         <ul className="font-display flex w-max animate-marquee items-center gap-10 whitespace-nowrap text-[26px] text-fg/70 sm:text-[34px]">
           {[...site.marquee, ...site.marquee].map((item, i) => (
@@ -121,7 +120,6 @@ export function Home() {
         </ul>
       </div>
 
-      {/* Projects */}
       <section id="projets" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-24 sm:px-8 sm:pt-32">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <Lines as="h2" className="font-display text-[44px] sm:text-[64px]" lines={['Projets']} />
@@ -175,7 +173,6 @@ export function Home() {
         ))}
       </section>
 
-      {/* Certifications */}
       <section id="certifications" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-24 sm:px-8 sm:pt-32">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <Lines as="h2" className="font-display text-[44px] sm:text-[64px]" lines={['Certifications']} />
@@ -188,7 +185,6 @@ export function Home() {
         </div>
       </section>
 
-      {/* Profile */}
       <section className="mx-auto max-w-[1400px] px-5 pt-32 sm:px-8 sm:pt-44">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <Reveal>
@@ -221,7 +217,6 @@ export function Home() {
         </div>
       </section>
 
-      {/* Experiences & internships */}
       <section id="experiences" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-32 sm:px-8 sm:pt-44">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <Lines as="h2" className="font-display text-[40px] sm:text-[56px]" lines={['Expériences & stages']} />
@@ -262,7 +257,6 @@ export function Home() {
         </div>
       </section>
 
-      {/* Skills */}
       <section id="competences" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-32 sm:px-8 sm:pt-44">
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
           <div>
@@ -275,7 +269,6 @@ export function Home() {
         </div>
       </section>
 
-      {/* Education & languages */}
       <section id="formation" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-32 sm:px-8 sm:pt-44">
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-24">
           <Reveal>
@@ -321,7 +314,6 @@ export function Home() {
   )
 }
 
-// GitHub mark drawn inline: the icon set no longer ships brand logos.
 function LinkedInMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
@@ -338,9 +330,6 @@ function GitHubMark({ className }: { className?: string }) {
   )
 }
 
-// Slow colour fields behind the hero: emerald, cyan and indigo, blurred and
-// drifting, fading into the page before the intro line. The grain keeps it
-// from reading as a flat gradient.
 function HeroField() {
   return (
     <div aria-hidden className="hero-field pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_55%,transparent_96%)]">

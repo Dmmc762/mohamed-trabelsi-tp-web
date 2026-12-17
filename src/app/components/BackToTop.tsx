@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
-/** Floating button that appears once the visitor has scrolled down. */
 export function BackToTop() {
   const [visible, setVisible] = useState(false)
 

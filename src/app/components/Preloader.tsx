@@ -3,8 +3,6 @@ import { useEffect, useState } from 'react'
 
 import { site } from '../../data/site'
 
-// A short counted reveal on first visit per tab. Everything is skipped when
-// the user prefers reduced motion.
 export function Preloader() {
   const [show, setShow] = useState(() => {
     if (typeof window === 'undefined') return false

@@ -12,8 +12,6 @@ const TO_DEFAULT = 'mtrabelsi729@gmail.com'
 const FROM_DEFAULT = 'Portfolio <onboarding@resend.dev>'
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
-// Best-effort throttle: a Worker instance forgets it on restart, which is enough
-// to stop a single visitor or script from flooding the inbox.
 const WINDOW_MS = 10 * 60 * 1000
 const MAX_PER_WINDOW = 3
 const hits = new Map<string, number[]>()
@@ -41,14 +39,11 @@ app.use('/api/*', bodyLimit({ maxSize: 16 * 1024, onError: (c) => c.json({ error
 
 app.get('/api/health', (c) => c.json({ ok: true, mail: Boolean(c.env.RESEND_API_KEY) }))
 
-// Contact form: validates the message, blocks simple bots, then sends it to the
-// portfolio owner's inbox through Resend.
 app.post('/api/contact', async (c) => {
   const body = await c.req
     .json<{ name?: unknown; email?: unknown; message?: unknown; website?: unknown; elapsed?: unknown }>()
     .catch(() => null)
 
-  // Honeypot filled, or the form was sent in under 2.5 s: pretend success, send nothing.
   const honey = clean(body?.website)
   const elapsed = typeof body?.elapsed === 'number' ? body.elapsed : 0
   if (honey || elapsed < 2500) return c.json({ ok: true })
