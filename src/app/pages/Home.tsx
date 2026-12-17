@@ -3,7 +3,7 @@ import { ArrowUpRight, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 
-import { certifications, education, languages, site, skills } from '../../data/site'
+import { certifications, education, languages, projects, site, skills } from '../../data/site'
 import { CertCard } from '../components/CertCard'
 import { Lines, Magnetic, Parallax, Reveal } from '../components/motion'
 import { cx } from '../lib/cx'
@@ -27,8 +27,6 @@ export function Home() {
               <span className="round size-1.5 animate-pulse bg-accent" />
               {site.available ? 'Disponible immédiatement' : 'Indisponible'}
             </span>
-            <span className="text-faint">/</span>
-            <span>{site.location}</span>
             <span className="hidden text-faint sm:inline">/</span>
             <span className="hidden sm:inline">{site.mobility}</span>
           </motion.p>
@@ -76,6 +74,15 @@ export function Home() {
                   <GitHubMark className="size-4" />
                   github.com/{site.githubHandle}
                 </a>
+                <a
+                  href={site.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="link-draw inline-flex items-center gap-2 text-[14.5px] text-muted transition-colors hover:text-fg"
+                >
+                  <LinkedInMark className="size-4" />
+                  LinkedIn
+                </a>
               </div>
             </div>
             <dl className="grid grid-cols-3 gap-4 border-t border-line pt-6 sm:gap-6 lg:border-0 lg:pt-0">
@@ -104,6 +111,60 @@ export function Home() {
           ))}
         </ul>
       </div>
+
+      {/* Projects */}
+      <section id="projets" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-24 sm:px-8 sm:pt-32">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <Lines as="h2" className="font-display text-[44px] sm:text-[64px]" lines={['Projets']} />
+          <Reveal className="text-[14px] text-muted">Sélection · projets en ligne</Reveal>
+        </div>
+
+        {projects.map((project) => (
+          <article
+            key={project.name}
+            className="mt-12 grid gap-8 rounded-image border border-line bg-surface p-5 sm:p-7 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-14"
+          >
+            <Reveal>
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Voir ${project.name} en ligne`}
+                className="block overflow-hidden rounded-image border border-line"
+              >
+                <Parallax src={project.image} alt={project.imageAlt} className="aspect-[3/4]" strength={4} />
+              </a>
+            </Reveal>
+            <div className="lg:pr-4">
+              <p className="flex flex-wrap items-center gap-3 text-[12px] uppercase tracking-[0.16em] text-faint">
+                <span>Projet en ligne</span>
+                <span aria-hidden className="round size-1 bg-accent" />
+                <span>{project.kicker}</span>
+              </p>
+              <h3 className="font-display mt-4 text-[40px] sm:text-[54px]">{project.name}</h3>
+              <p className="mt-4 max-w-xl text-pretty text-[15.5px] leading-relaxed text-muted">{project.description}</p>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <li key={tag} className="rounded-[8px] border border-line px-2.5 py-1 text-[12px] text-faint">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+              <Magnetic className="mt-8">
+                <a
+                  href={project.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-12 items-center gap-2 rounded-[14px] bg-fg px-6 text-[14.5px] font-medium text-bg transition-colors hover:bg-accent"
+                >
+                  Voir le site
+                  <ArrowUpRight className="size-4" />
+                </a>
+              </Magnetic>
+            </div>
+          </article>
+        ))}
+      </section>
 
       {/* Certifications */}
       <section id="certifications" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-24 sm:px-8 sm:pt-32">
@@ -192,7 +253,13 @@ export function Home() {
                     </span>
                   </div>
                   <div className="mt-3 h-[2px] w-full bg-line">
-                    <div className="h-full bg-accent" style={{ width: `${Math.round(l.value * 100)}%` }} />
+                    <motion.div
+                      className="h-full bg-accent"
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${Math.round(l.value * 100)}%` }}
+                      viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+                      transition={{ duration: 0.9, delay: 0.15, ease }}
+                    />
                   </div>
                 </li>
               ))}
@@ -205,6 +272,14 @@ export function Home() {
 }
 
 // GitHub mark drawn inline: the icon set no longer ships brand logos.
+function LinkedInMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
+      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05a3.75 3.75 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.55V9h3.57zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" />
+    </svg>
+  )
+}
+
 function GitHubMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
@@ -218,7 +293,7 @@ function GitHubMark({ className }: { className?: string }) {
 // from reading as a flat gradient.
 function HeroField() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_55%,transparent_96%)]">
+    <div aria-hidden className="hero-field pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_55%,transparent_96%)]">
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.8, ease }} className="absolute inset-0">
         <div className="round absolute -top-[25%] right-[-12%] h-[95%] w-[70%] animate-drift-a rounded-full bg-[radial-gradient(closest-side,rgb(52_211_153/0.42),transparent)] blur-3xl" />
         <div className="round absolute -top-[10%] left-[-14%] h-[80%] w-[62%] animate-drift-b rounded-full bg-[radial-gradient(closest-side,rgb(34_211_238/0.3),transparent)] blur-3xl" />
@@ -237,7 +312,14 @@ function Skills() {
       {skills.map((s, i) => {
         const isOpen = open === i
         return (
-          <li key={s.title} className="border-b border-line">
+          <motion.li
+            key={s.title}
+            className="border-b border-line"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+            transition={{ duration: 0.6, delay: i * 0.07, ease }}
+          >
             <button
               type="button"
               aria-expanded={isOpen}
@@ -271,7 +353,7 @@ function Skills() {
                   transition={{ duration: 0.45, ease }}
                   className="overflow-hidden"
                 >
-                  <div className="pb-8 pl-13 sm:pl-14">
+                  <div className="pb-8 pl-4 sm:pl-14">
                     <p className="max-w-xl text-pretty text-[15.5px] leading-relaxed text-muted">{s.body}</p>
                     <ul className="mt-5 flex flex-wrap gap-2">
                       {s.stack.map((item) => (
@@ -284,7 +366,7 @@ function Skills() {
                 </motion.div>
               )}
             </AnimatePresence>
-          </li>
+          </motion.li>
         )
       })}
     </ul>

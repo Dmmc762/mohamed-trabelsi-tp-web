@@ -1,24 +1,25 @@
 import { ArrowUpRight } from 'lucide-react'
 
 import { site } from '../../data/site'
+import { ContactForm } from './ContactForm'
 import { Lines, Magnetic, Reveal } from './motion'
 
 export function Footer() {
   return (
     <footer id="contact" className="mt-32 border-t border-line sm:mt-44">
       <div className="mx-auto max-w-[1400px] px-5 py-20 sm:px-8 sm:py-28">
-        <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-24">
+        <div className="grid gap-14 lg:grid-cols-[1.25fr_0.9fr] lg:gap-20">
           <div>
             <Lines
               as="h2"
               className="font-display text-[clamp(44px,8vw,112px)]"
-              lines={['Parlons de', <>votre <span className="text-accent">équipe</span></>]}
+              lines={['Parlons de', <>vos <span className="text-accent">besoins</span></>]}
             />
             <Reveal delay={0.2} className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
               <Magnetic>
                 <a
                   href={`mailto:${site.email}`}
-                  className="inline-flex h-14 items-center gap-2 rounded-[16px] bg-fg px-7 text-[16px] font-medium text-bg transition-colors hover:bg-accent"
+                  className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-[16px] bg-fg px-7 text-[16px] font-medium text-bg transition-colors hover:bg-accent sm:w-auto"
                 >
                   {site.email}
                   <ArrowUpRight className="size-4" />
@@ -28,6 +29,8 @@ export function Footer() {
                 {site.available ? 'Disponible immédiatement' : 'Indisponible pour le moment'}
               </p>
             </Reveal>
+            <h3 className="mt-10 text-[12px] uppercase tracking-[0.16em] text-muted">Formulaire de contact</h3>
+            <ContactForm />
           </div>
 
           <Reveal delay={0.15}>
@@ -47,7 +50,7 @@ export function Footer() {
           </Reveal>
         </div>
 
-        <div className="mt-24 grid gap-8 border-t border-line pt-8 text-[14px] sm:grid-cols-3">
+        <div className="mt-24 border-t border-line pt-8 text-[14px]">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {site.socials.map((s) => (
               <li key={s.label}>
@@ -57,10 +60,6 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          <p className="text-faint sm:text-center">{site.location}</p>
-          <p className="text-faint sm:text-right">
-            © {new Date().getFullYear()} {site.name}
-          </p>
         </div>
       </div>
     </footer>

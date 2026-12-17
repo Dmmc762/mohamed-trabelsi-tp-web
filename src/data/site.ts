@@ -7,6 +7,7 @@ export const site = {
   email: 'mtrabelsi729@gmail.com',
   github: 'https://github.com/Dmmc762',
   githubHandle: 'Dmmc762',
+  linkedin: 'https://www.linkedin.com/in/trabelsi-mohammed-503227415/',
   phone: '+216 95 936 127',
   phoneHref: '+21695936127',
   address: '1114 El Battan, Manouba',
@@ -15,6 +16,7 @@ export const site = {
   intro:
     'Polyvalent, rigoureux et ponctuel, je suis étudiant en informatique de gestion et titulaire de dix certifications en cybersécurité — Red Team, Purple Team, Python et prévention de la fraude. Disponible immédiatement.',
   socials: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/trabelsi-mohammed-503227415/' },
     { label: 'GitHub', href: 'https://github.com/Dmmc762' },
     { label: 'E-mail', href: 'mailto:mtrabelsi729@gmail.com' },
     { label: 'Téléphone', href: 'tel:+21695936127' },
@@ -36,11 +38,36 @@ export const site = {
   ],
 }
 
+export interface Project {
+  name: string
+  kicker: string
+  description: string
+  tags: string[]
+  href: string
+  image: string
+  imageAlt: string
+}
+
+export const projects: Project[] = [
+  {
+    name: 'BENA',
+    kicker: 'Ferme familiale · Cap Bon',
+    description:
+      'Une boutique pour une ferme familiale du Cap Bon : harissa, huile d’olive, conserves et agrumes frais, chaque prix en dinar tunisien. La page d’accueil s’ouvre sur un carrousel de bocaux qui dérivent au-dessus d’une colline marron, avec un anneau de typographie serif courbe derrière eux. En dessous : la déclaration de la ferme, les best-sellers, les rayons de la boutique, l’histoire de la ferme, les recettes et les promesses.',
+    tags: ['Boutique en ligne', 'Harissa', 'Huile d’olive', 'Agrumes', 'Dinar tunisien'],
+    href: 'https://bena-tunisian-farm-shop-qancsa.freebuff.site/',
+    image: '/images/bena-shop-2.webp',
+    imageAlt:
+      'Affiche BENA : quatre bocaux de harissa, d’orange et de confiture sur une table en bois, sous le logo BENA et la devise en arabe',
+  },
+]
+
 export interface Certification {
   title: string
   org: string
   date: string
   id?: string
+  verify?: string
   summary: string
   tags: string[]
 }
@@ -59,6 +86,7 @@ export const certifications: Certification[] = [
     title: 'Linux Kernel Programming and Rootkits',
     org: 'Red Team Leaders',
     date: '1 mars 2026',
+    verify: 'https://courses.redteamleaders.com/completion/c5498304b63609ef',
     summary:
       'Programmation noyau Linux et développement de rootkits : modules, appels système, discrétion et persistance.',
     tags: ['Linux', 'Kernel', 'Rootkits'],
@@ -67,6 +95,7 @@ export const certifications: Certification[] = [
     title: 'Introduction to Python for Defensive Security',
     org: 'Red Team Leaders',
     date: '15 févr. 2026',
+    verify: 'https://courses.redteamleaders.com/completion/9e15b1823f210eaa',
     summary:
       'Automatisation en Python au service de la défense : scripts de collecte, d’analyse et de surveillance.',
     tags: ['Python', 'Défense'],
@@ -75,6 +104,7 @@ export const certifications: Certification[] = [
     title: 'Introduction to Offensive Security with AI',
     org: 'Red Team Leaders',
     date: '15 févr. 2026',
+    verify: 'https://courses.redteamleaders.com/completion/67c77e15f9008b60',
     summary:
       'Usage de l’intelligence artificielle dans les opérations offensives : reconnaissance, génération d’outils et aide à la décision.',
     tags: ['IA', 'Offensive'],
@@ -83,6 +113,7 @@ export const certifications: Certification[] = [
     title: 'Purple Team Active Directory and AzureAD v1',
     org: 'Red Team Leaders',
     date: '8 févr. 2026',
+    verify: 'https://courses.redteamleaders.com/completion/0cd61e902622b1ed',
     summary:
       'Attaque et défense des environnements Active Directory et Azure AD, du point de vue purple team : chemins d’attaque, détection, durcissement.',
     tags: ['Active Directory', 'Azure AD'],
@@ -91,6 +122,7 @@ export const certifications: Certification[] = [
     title: 'Advanced C2 Development',
     org: 'Red Team Leaders',
     date: '18 janv. 2026',
+    verify: 'https://courses.redteamleaders.com/completion/c7ffed542e2c3dce',
     summary:
       'Conception de serveurs de commande et contrôle avancés : canaux de communication, gestion des opérateurs et des implants.',
     tags: ['C2', 'Red Team'],
@@ -99,6 +131,7 @@ export const certifications: Certification[] = [
     title: 'Cyber Security Architecture v1',
     org: 'Red Team Leaders',
     date: '18 janv. 2026',
+    verify: 'https://courses.redteamleaders.com/completion/72cd6bef14582bef',
     summary:
       'Architecture de sécurité : segmentation, défense en profondeur et conception de systèmes résilients.',
     tags: ['Architecture', 'Défense'],
@@ -107,6 +140,7 @@ export const certifications: Certification[] = [
     title: 'Python Coding with Minecraft for Kids',
     org: 'Red Team Leaders',
     date: '18 janv. 2026',
+    verify: 'https://courses.redteamleaders.com/completion/0703172d53c15c92',
     summary:
       'Initiation au code en Python par le jeu : pédagogie, logique de programmation et premiers programmes.',
     tags: ['Python', 'Pédagogie'],
@@ -115,6 +149,7 @@ export const certifications: Certification[] = [
     title: 'AV/EDR Evasion Practical Techniques',
     org: 'Red Team Leaders',
     date: '4 janv. 2026',
+    verify: 'https://courses.redteamleaders.com/completion/bcb209110226d850',
     summary:
       'Techniques pratiques d’évasion des antivirus et EDR : comportements détectés, contournement et discrétion.',
     tags: ['Évasion', 'EDR'],

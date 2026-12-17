@@ -15,6 +15,7 @@
   --color-muted: #98a1af;
   --color-faint: #69717e;
   --color-accent: #34d399;
+  --color-danger: #f87171;
 
   --radius-control: 14px;
   --radius-card: 24px;
@@ -42,6 +43,20 @@
   }
 }
 
+/* Light theme: same tokens, new values. Toggled by the button in the header. */
+:root[data-theme='light'] {
+  --color-bg: #f6f7f4;
+  --color-surface: #ffffff;
+  --color-surface-2: #eaece7;
+  --color-line: #dde1db;
+  --color-line-strong: #c1c8c1;
+  --color-fg: #0b110f;
+  --color-muted: #4a5451;
+  --color-faint: #5f6965;
+  --color-accent: #047857;
+  --color-danger: #c81e1e;
+}
+
 @layer base {
   *,
   *::before,
@@ -58,6 +73,9 @@
     background: var(--color-bg);
     color-scheme: dark;
     overscroll-behavior-y: none;
+  }
+  html[data-theme='light'] {
+    color-scheme: light;
   }
   body {
     background: var(--color-bg);
@@ -83,7 +101,14 @@
   }
   ::selection {
     background: var(--color-accent);
-    color: #06110c;
+    color: var(--color-bg);
+  }
+  html[data-theme='light'] .grain {
+    opacity: 0.06;
+    filter: invert(1);
+  }
+  html[data-theme='light'] .hero-field {
+    opacity: 0.55;
   }
   img {
     user-select: none;

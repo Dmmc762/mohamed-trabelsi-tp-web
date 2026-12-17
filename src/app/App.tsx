@@ -1,7 +1,8 @@
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, MotionConfig } from 'motion/react'
 import { useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 
+import { BackToTop } from './components/BackToTop'
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
 import { Preloader } from './components/Preloader'
@@ -29,6 +30,9 @@ function Pages() {
     <AnimatePresence mode="wait" initial={false}>
       <motion.main
         key={location.pathname}
+        id="contenu"
+        tabIndex={-1}
+        className="outline-none"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -8 }}
@@ -46,12 +50,21 @@ function Pages() {
 
 export function App() {
   return (
-    <BrowserRouter>
-      <Preloader />
-      <ScrollManager />
-      <Nav />
-      <Pages />
-      <Footer />
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <Preloader />
+        <ScrollManager />
+        <a
+          href="#contenu"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-[12px] focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
+        >
+          Aller au contenu
+        </a>
+        <Nav />
+        <Pages />
+        <Footer />
+        <BackToTop />
+      </BrowserRouter>
+    </MotionConfig>
   )
 }

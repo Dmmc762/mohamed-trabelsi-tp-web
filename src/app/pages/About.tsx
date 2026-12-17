@@ -26,6 +26,13 @@ export function About() {
                   <ArrowUpRight className="size-3.5" />
                 </a>,
               ],
+              [
+                'LinkedIn',
+                <a key="l" href={site.linkedin} target="_blank" rel="noreferrer" className="link-draw inline-flex items-center gap-1">
+                  trabelsi-mohammed
+                  <ArrowUpRight className="size-3.5" />
+                </a>,
+              ],
               ['Adresse', site.address],
               ['Mobilité', site.mobility],
             ].map(([label, value]) => (
@@ -82,6 +89,17 @@ export function About() {
                       {c.org}
                       {c.id && <span className="ml-2 font-mono text-[12px] text-faint">ID {c.id}</span>}
                     </p>
+                    {c.verify && (
+                      <a
+                        href={c.verify}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="link-draw mt-1 inline-flex items-center gap-1 text-[13px] text-fg/85"
+                      >
+                        Vérifier le certificat
+                        <ArrowUpRight className="size-3" />
+                      </a>
+                    )}
                   </div>
                 </li>
               ))}
@@ -116,7 +134,7 @@ export function About() {
           </Reveal>
 
           <Reveal delay={0.25} className="mt-16">
-            <a href={`mailto:${site.email}`} className="inline-flex h-13 items-center gap-2 rounded-[14px] bg-fg px-6 text-[15px] font-medium text-bg transition-colors hover:bg-accent">
+            <a href={`mailto:${site.email}`} className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[14px] bg-fg px-6 text-[15px] font-medium text-bg transition-colors hover:bg-accent sm:w-auto">
               Écrire à {site.name.split(' ')[0]}
               <ArrowUpRight className="size-4" />
             </a>

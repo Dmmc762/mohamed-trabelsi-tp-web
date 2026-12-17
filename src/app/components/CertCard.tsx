@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react'
 import { motion } from 'motion/react'
 
 import type { Certification } from '../../data/site'
@@ -35,6 +36,20 @@ export function CertCard({ cert, index }: { cert: Certification; index: number }
             <>
               <span aria-hidden>·</span>
               <span className="font-mono tracking-tight">ID {cert.id}</span>
+            </>
+          )}
+          {cert.verify && (
+            <>
+              <span aria-hidden>·</span>
+              <a
+                href={cert.verify}
+                target="_blank"
+                rel="noreferrer"
+                className="link-draw inline-flex items-center gap-1 text-fg/85"
+              >
+                Vérifier le certificat
+                <ArrowUpRight className="size-3" />
+              </a>
             </>
           )}
         </div>
