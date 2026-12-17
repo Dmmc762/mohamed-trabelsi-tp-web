@@ -3,18 +3,78 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#0a0c0f">
     <title>Mohamed Trabelsi — TP Programmation Web</title>
+    <meta name="description" content="Projets du TP de programmation web de Mohamed Trabelsi, étudiant en cybersécurité et informatique de gestion à l'ESEN Manouba.">
+    <link rel="icon" type="image/svg+xml" href="cv-portfolio/favicon.svg">
     <link rel="stylesheet" href="cv-portfolio/css/style.css">
   </head>
-  <body>
+  <body class="home">
     <a class="skip-link" href="#main">Aller au contenu</a>
-    <main class="container root-main" id="main" tabindex="-1">
-      <h1>Mohamed Trabelsi</h1>
-      <p>Filière : cybersécurité et informatique de gestion — ESEN Manouba</p>
-      <h2>Projets réalisés</h2>
-      <ul>
-        <li><a href="cv-portfolio/index.html">CV / Portfolio</a></li>
-      </ul>
+    <header class="home-header">
+      <div class="container home-header-inner">
+        <a class="site-title" href="index.html">Mohamed Trabelsi</a>
+        <nav class="home-nav" aria-label="Navigation principale">
+          <a href="#projets">Projets</a>
+          <a href="cv-portfolio/index.html">CV / Portfolio</a>
+          <a href="https://github.com/Dmmc762" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="home-main" id="main" tabindex="-1">
+      <section class="container home-hero" aria-labelledby="home-title">
+        <p class="hero-top">
+          <span class="status-dot" aria-hidden="true"></span>
+          TP Programmation Web — ESEN Manouba
+        </p>
+        <h1 class="home-title" id="home-title">Mohamed <span>Trabelsi</span></h1>
+        <p class="home-lead">
+          Étudiant en cybersécurité et informatique de gestion. Ce dépôt regroupe mes projets du TP, réalisés en HTML, CSS et JavaScript, sans framework.
+        </p>
+        <div class="home-actions">
+          <a class="btn btn-primary" href="cv-portfolio/index.html">Voir mon CV / Portfolio</a>
+          <a class="btn-link" href="https://github.com/Dmmc762" target="_blank" rel="noopener">Mon GitHub</a>
+        </div>
+      </section>
+
+      <section class="container home-section" id="projets" aria-labelledby="projets-title">
+        <div class="section-header">
+          <h2 class="section-title" id="projets-title">Projets réalisés</h2>
+          <p class="section-kicker">1 projet</p>
+        </div>
+        <article class="home-project">
+          <div class="home-project-body">
+            <p class="kicker">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              Site web statique
+            </p>
+            <h3 class="project-title">CV / Portfolio</h3>
+            <p class="project-description">
+              Mon CV en ligne : parcours, certifications, compétences, projet BENA et formulaire de contact. Thème sombre à accent émeraude, thème clair, menu mobile et animations en JavaScript.
+            </p>
+            <ul class="tag-list">
+              <li class="tag">HTML5</li>
+              <li class="tag">CSS3</li>
+              <li class="tag">JavaScript</li>
+            </ul>
+            <p class="project-cta">
+              <a class="btn btn-primary" href="cv-portfolio/index.html">Ouvrir le projet</a>
+            </p>
+          </div>
+        </article>
+      </section>
     </main>
+
+    <footer class="home-footer">
+      <div class="container home-footer-inner">
+        <p>© 2026 Mohamed Trabelsi — TP Programmation Web</p>
+        <p class="home-footer-links">
+          <a href="https://github.com/Dmmc762" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/trabelsi-mohammed-503227415/" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+      </div>
+    </footer>
   </body>
 </html>
