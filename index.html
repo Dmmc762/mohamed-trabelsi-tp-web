@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#0a0c0f">
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light'
+      } catch (e) {}
+    </script>
     <title>Mohamed Trabelsi — TP Programmation Web</title>
     <meta name="description" content="Projets du TP de programmation web de Mohamed Trabelsi, étudiant en cybersécurité et informatique de gestion à l'ESEN Manouba.">
     <link rel="icon" type="image/svg+xml" href="cv-portfolio/favicon.svg">
@@ -20,6 +25,12 @@
           <a href="cv-portfolio/index.html">CV / Portfolio</a>
           <a href="https://github.com/Dmmc762" target="_blank" rel="noopener">GitHub</a>
         </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Passer au thème clair">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
       </div>
     </header>
 
@@ -76,5 +87,6 @@
         </p>
       </div>
     </footer>
+    <script src="cv-portfolio/js/script.js" defer></script>
   </body>
 </html>

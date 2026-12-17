@@ -1274,6 +1274,10 @@ main {
   padding-bottom: 12px;
 }
 
+.home-header-inner .theme-toggle {
+  margin-left: auto;
+}
+
 .home-nav {
   display: flex;
   flex-wrap: wrap;
