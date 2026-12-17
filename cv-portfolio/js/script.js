@@ -45,20 +45,11 @@ function closeMenu() {
   menuButton.setAttribute('aria-label', 'Ouvrir le menu')
 }
 
-function openMenu() {
-  if (!mobileMenu || !menuButton) return
-  mobileMenu.classList.add('open')
-  menuButton.setAttribute('aria-expanded', 'true')
-  menuButton.setAttribute('aria-label', 'Fermer le menu')
-}
-
 if (menuButton && mobileMenu) {
   menuButton.addEventListener('click', function () {
-    if (mobileMenu.classList.contains('open')) {
-      closeMenu()
-    } else {
-      openMenu()
-    }
+    const isOpen = mobileMenu.classList.toggle('open')
+    menuButton.setAttribute('aria-expanded', String(isOpen))
+    menuButton.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu')
   })
   mobileMenu.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', closeMenu)
