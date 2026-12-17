@@ -30,7 +30,7 @@ Le site est en français. Sur mobile, le menu se range dans un bouton et le form
 - Vite pour le développement et le build.
 - Tailwind CSS pour les styles.
 - Hono pour le serveur.
-- Cloudflare Workers et Freebuff Sites pour l'hébergement.
+- Cloudflare Workers pour l'hébergement.
 - Resend pour l'envoi des e-mails du formulaire.
 
 ## Lancer le projet sur mon ordinateur
@@ -73,7 +73,7 @@ Si la clé n'est pas là, la route répond « Envoi indisponible pour le moment 
 
 ## Le déploiement
 
-Le fichier `deploy.json` indique à Freebuff Sites où se trouvent le Worker et les fichiers du site après le build. Je déploie ensuite la version de production depuis Freebuff Sites.
+Le fichier `deploy.json` indique où se trouvent le Worker et les fichiers du site après le build. Je déploie ensuite la version de production avec mon outil d'hébergement.
 
 Le dossier `wrangler.json` sert à la configuration de Cloudflare Wrangler pendant le développement.
 
