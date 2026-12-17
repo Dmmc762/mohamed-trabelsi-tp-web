@@ -1,33 +1,84 @@
-# Portfolio
+# Mon portfolio
 
-A personal site for a designer or developer: a counted preloader, an
-oversized name, a services marquee, a selected-work grid with parallax and a
-cursor-following label, an about teaser, an expanding services list, rotating
-testimonials and a contact section with a working form. Each project has a
-case-study page with a next-project link, and there is a full about page.
+Salut ! Ce dépôt contient mon portfolio personnel. Je m'appelle Mohamed Trabelsi et je suis étudiant en cybersécurité et informatique de gestion à l'ESEN Manouba. J'ai fait ce site pour présenter mon parcours, mes certifications et mon projet BENA.
 
-## Run it
+C'est aussi un projet pour moi : j'ai voulu apprendre à construire un vrai site, avec du React, un petit serveur et un formulaire de contact qui fonctionne.
+
+## Ce qu'il y a sur le site
+
+- Une page d'accueil avec mon nom, une courte présentation, mes domaines techniques et mes certifications.
+- La section **Projets** avec **BENA**, une boutique en ligne pour une ferme familiale du Cap Bon.
+- Une page **Parcours** pour la formation, les langues et les centres d'intérêt.
+- Un bouton pour passer du thème sombre au thème clair.
+- Un bouton pour remonter en haut de la page.
+- Un formulaire de contact.
+
+Le site est en français. Sur mobile, le menu se range dans un bouton et le formulaire s'affiche correctement.
+
+## Les fichiers importants
+
+- `src/data/site.ts` : c'est ici qu'il y a presque tout mon contenu (nom, présentation, certifications, compétences, formation, langues). Si je veux changer un texte, je le change dans ce fichier.
+- `src/app/pages/` : les pages du site.
+- `src/app/components/` : les composants comme le menu, le pied de page, le formulaire de contact ou le bouton « Retour en haut ».
+- `src/worker/index.ts` : le petit serveur qui reçoit le formulaire et envoie le message par e-mail avec Resend.
+- `src/styles.css` : les styles et les couleurs du site.
+- `public/images/` : les images, dont l'affiche du projet BENA.
+
+## Avec quoi je l'ai fait
+
+- React et TypeScript pour l'interface.
+- Vite pour le développement et le build.
+- Tailwind CSS pour les styles.
+- Hono pour le serveur.
+- Cloudflare Workers et Freebuff Sites pour l'hébergement.
+- Resend pour l'envoi des e-mails du formulaire.
+
+## Lancer le projet sur mon ordinateur
+
+Il faut d'abord installer les dépendances :
 
 ```sh
 npm ci
-npm run dev        # http://localhost:5173
-npm run build      # dist/client (assets) + dist/portfolio/index.js (Worker)
 ```
 
-## Make it yours
+Ensuite, pour lancer le site en local :
 
-- `src/data/site.ts` is the whole site: your name, role, location, socials,
-  projects, services, testimonials and experience. Images live in
-  `public/images`; each project has one cover and the case-study page crops it
-  for detail shots until you add more.
-- `src/app/pages/*` are the three pages; `src/app/components/motion.tsx` holds
-  the reusable animation pieces (masked line reveals, parallax, magnetic
-  buttons, the rotating badge).
-- `src/styles.css` holds the tokens: a paper canvas, ink text, one electric
-  accent, Bricolage Grotesque for display type. Everything rounded is a
-  squircle via `corner-shape`; true circles use `.round`.
-- `src/worker/index.ts` receives the contact form at `/api/contact`. Forward
-  it to your inbox with an email API (key in Sites → Secrets) or save it to D1.
+```sh
+npm run dev
+```
 
-Motion respects `prefers-reduced-motion`, and the preloader runs once per tab.
+Le site s'ouvre sur `http://localhost:5173`.
 
+Pour vérifier les types TypeScript :
+
+```sh
+npm run typecheck
+```
+
+Pour faire le build :
+
+```sh
+npm run build
+```
+
+Le build crée les fichiers du site dans `dist/client` et le Worker dans `dist/portfolio/index.js`.
+
+## Le formulaire de contact
+
+Le formulaire envoie les champs nom, e-mail et message à la route `POST /api/contact` de mon Worker. J'ai ajouté une protection simple contre le spam : un champ caché (honeypot), un délai minimum avant l'envoi et une limite de messages par adresse IP.
+
+Pour que l'envoi marche vraiment, j'ai besoin d'une clé API Resend. Elle s'appelle `RESEND_API_KEY` et je l'enregistre dans Sites → Secrets, en production. Je ne la mets pas dans le code, sinon n'importe qui pourrait la voir sur GitHub. Les messages arrivent dans ma boîte mail `mtrabelsi729@gmail.com`.
+
+Si la clé n'est pas là, la route répond « Envoi indisponible pour le moment » et le site propose d'écrire directement par e-mail.
+
+## Le déploiement
+
+Le fichier `deploy.json` indique à Freebuff Sites où se trouvent le Worker et les fichiers du site après le build. Je déploie ensuite la version de production depuis Freebuff Sites.
+
+Le dossier `wrangler.json` sert à la configuration de Cloudflare Wrangler pendant le développement.
+
+## Ce que j'ai appris
+
+En faisant ce projet, j'ai appris à organiser un site en composants, à gérer le mode sombre et le mode clair, à faire un site qui marche sur téléphone, et à écrire une petite API pour recevoir des messages. J'ai aussi appris qu'il faut faire attention aux secrets et ne jamais les écrire dans le code.
+
+Merci d'avoir lu !
