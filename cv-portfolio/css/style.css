@@ -6,7 +6,7 @@
   --color-line-strong: #2d3542;
   --color-fg: #edf0f5;
   --color-muted: #98a1af;
-  --color-faint: #69717e;
+  --color-faint: #7a8290;
   --color-accent: #34d399;
   --color-danger: #f87171;
 
@@ -1255,4 +1255,21 @@ main {
 
 .card-spaced {
   margin-top: 16px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 16px;
+  z-index: 100;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--color-fg);
+  color: var(--color-bg);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  left: 16px;
 }
