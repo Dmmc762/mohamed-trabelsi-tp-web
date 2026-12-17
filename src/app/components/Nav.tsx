@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 
 import { site } from '../../data/site'
@@ -31,9 +31,12 @@ export function Nav() {
   const close = () => setOpen(false)
 
   const items = [
-    { to: '/#projets', label: 'Projets' },
-    { to: '/#certifications', label: 'Certifications' },
-    { to: '/parcours', label: 'Parcours' },
+    { to: '#accueil', label: 'Accueil' },
+    { to: '#formation', label: 'Formation' },
+    { to: '#experiences', label: 'Expériences' },
+    { to: '#competences', label: 'Compétences' },
+    { to: '#projets', label: 'Projets' },
+    { to: '#contact', label: 'Contact' },
   ]
 
   return (
@@ -49,24 +52,12 @@ export function Nav() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-6 sm:flex">
+        <nav className="hidden items-center gap-5 md:flex">
           {items.map(({ to, label }) => (
-            <NavLink
-              key={to}
-              to={to}
-              className={({ isActive }) =>
-                cx(
-                  'link-draw text-[14px] transition-colors',
-                  isActive || (to !== '/' && location.pathname.startsWith(to)) ? 'text-fg' : 'text-muted hover:text-fg',
-                )
-              }
-            >
+            <a key={to} href={to} className="link-draw text-[14px] text-muted transition-colors hover:text-fg">
               {label}
-            </NavLink>
+            </a>
           ))}
-          <a href={`mailto:${site.email}`} className="link-draw text-[14px] text-muted transition-colors hover:text-fg">
-            Contact
-          </a>
           <ThemeToggle theme={theme} onToggle={toggleTheme} />
           <span className="text-[13px] text-faint">Tunis</span>
         </nav>
@@ -78,7 +69,7 @@ export function Nav() {
           aria-expanded={open}
           aria-controls="menu-mobile"
           onClick={() => setOpen((v) => !v)}
-          className="grid size-10 place-items-center rounded-[12px] border border-line text-fg transition-colors hover:border-line-strong sm:hidden"
+          className="grid size-10 place-items-center rounded-[12px] border border-line text-fg transition-colors hover:border-line-strong md:hidden"
         >
           {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
         </button>
@@ -89,33 +80,21 @@ export function Nav() {
         id="menu-mobile"
         inert={!open}
         className={cx(
-          'overflow-hidden border-b border-line bg-bg/95 backdrop-blur transition-[max-height,opacity] duration-300 sm:hidden',
+          'overflow-hidden border-b border-line bg-bg/95 backdrop-blur transition-[max-height,opacity] duration-300 md:hidden',
           open ? 'max-h-[400px] opacity-100' : 'max-h-0 opacity-0',
         )}
       >
         <nav className="mx-auto flex max-w-[1400px] flex-col gap-1 px-5 py-4">
           {items.map(({ to, label }) => (
-            <NavLink
+            <a
               key={to}
-              to={to}
+              href={to}
               onClick={close}
-              className={({ isActive }) =>
-                cx(
-                  'rounded-[10px] px-3 py-3 text-[16px] font-medium transition-colors',
-                  isActive ? 'bg-surface text-fg' : 'text-muted hover:bg-surface hover:text-fg',
-                )
-              }
+              className="rounded-[10px] px-3 py-3 text-[16px] font-medium text-muted transition-colors hover:bg-surface hover:text-fg"
             >
               {label}
-            </NavLink>
+            </a>
           ))}
-          <a
-            href={`mailto:${site.email}`}
-            onClick={close}
-            className="rounded-[10px] px-3 py-3 text-[16px] font-medium text-muted transition-colors hover:bg-surface hover:text-fg"
-          >
-            Contact
-          </a>
           <ThemeToggle theme={theme} onToggle={toggleTheme} row />
           <p className="px-3 pt-2 text-[12px] uppercase tracking-[0.16em] text-faint">{site.location}</p>
         </nav>

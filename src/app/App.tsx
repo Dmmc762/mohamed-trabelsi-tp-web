@@ -6,7 +6,6 @@ import { BackToTop } from './components/BackToTop'
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
 import { Preloader } from './components/Preloader'
-import { About } from './pages/About'
 import { Home } from './pages/Home'
 
 function ScrollManager() {
@@ -40,7 +39,6 @@ function Pages() {
       >
         <Routes location={location}>
           <Route index element={<Home />} />
-          <Route path="parcours" element={<About />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </motion.main>

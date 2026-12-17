@@ -14,7 +14,7 @@ export function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden">
+      <section id="accueil" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden scroll-mt-20">
         <HeroField />
         <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-10 pt-28 sm:px-8 sm:pb-14">
           <motion.p
@@ -85,17 +85,26 @@ export function Home() {
                 </a>
               </div>
             </div>
-            <dl className="grid grid-cols-3 gap-4 border-t border-line pt-6 sm:gap-6 lg:border-0 lg:pt-0">
-              {site.stats.map((s) => (
-                <div key={s.label}>
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd>
-                    <span className="font-display block text-[44px] leading-none tabular-nums sm:text-[56px]">{s.value}</span>
-                    <span className="mt-2 block text-[13px] text-muted">{s.label}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <div className="flex items-end gap-4 border-t border-line pt-6 sm:gap-6 lg:border-0 lg:pt-0">
+              <img
+                src="/images/mohamed.webp"
+                alt="Mohamed Trabelsi"
+                width={144}
+                height={192}
+                className="w-24 shrink-0 rounded-image border border-line object-cover aspect-[3/4] sm:w-36"
+              />
+              <dl className="grid flex-1 grid-cols-3 gap-3 sm:gap-6">
+                {site.stats.map((s) => (
+                  <div key={s.label}>
+                    <dt className="sr-only">{s.label}</dt>
+                    <dd>
+                      <span className="font-display block text-[36px] leading-none tabular-nums sm:text-[56px]">{s.value}</span>
+                      <span className="mt-2 block text-[12px] text-muted sm:text-[13px]">{s.label}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -203,8 +212,8 @@ export function Home() {
               </p>
             </Reveal>
             <Reveal delay={0.3} className="mt-8">
-              <Link to="/parcours" className="link-draw inline-flex items-center gap-1.5 text-[15px] font-medium">
-                Parcours complet
+              <Link to="/#formation" className="link-draw inline-flex items-center gap-1.5 text-[15px] font-medium">
+                Voir la formation
                 <ArrowUpRight className="size-4" />
               </Link>
             </Reveal>
@@ -212,8 +221,49 @@ export function Home() {
         </div>
       </section>
 
+      {/* Experiences & internships */}
+      <section id="experiences" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-32 sm:px-8 sm:pt-44">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <Lines as="h2" className="font-display text-[40px] sm:text-[56px]" lines={['Expériences & stages']} />
+          <Reveal className="text-[14px] text-muted">Premier stage recherché</Reveal>
+        </div>
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:gap-6">
+          <Reveal className="rounded-image border border-line bg-surface p-6 sm:p-8">
+            <p className="text-[12px] uppercase tracking-[0.16em] text-faint">Objectif professionnel</p>
+            <h3 className="font-display mt-4 text-[26px] sm:text-[32px]">À la recherche d’un premier stage</h3>
+            <p className="mt-4 max-w-md text-pretty text-[15px] leading-relaxed text-muted">
+              Je n’ai pas encore fait de stage en entreprise. Je cherche aujourd’hui un stage, une alternance ou un premier
+              poste pour mettre en pratique mes compétences en cybersécurité et en informatique de gestion. Disponible
+              immédiatement, avec permis B et véhicule personnel.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {['Stage', 'Alternance', 'Premier poste', 'Disponible immédiatement'].map((tag) => (
+                <li key={tag} className="rounded-[8px] border border-line px-2.5 py-1 text-[12px] text-faint">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={0.1} className="rounded-image border border-line bg-surface p-6 sm:p-8">
+            <p className="text-[12px] uppercase tracking-[0.16em] text-faint">Projet personnel</p>
+            <h3 className="font-display mt-4 text-[26px] sm:text-[32px]">BENA — boutique en ligne</h3>
+            <p className="mt-4 max-w-md text-pretty text-[15px] leading-relaxed text-muted">
+              Conception et développement d’une boutique en ligne pour une ferme familiale du Cap Bon : harissa, huile
+              d’olive, conserves et agrumes frais, avec les prix en dinar tunisien.
+            </p>
+            <a
+              href="#projets"
+              className="link-draw mt-6 inline-flex items-center gap-1.5 text-[14.5px] font-medium"
+            >
+              Voir le projet
+              <ArrowUpRight className="size-4" />
+            </a>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Skills */}
-      <section className="mx-auto max-w-[1400px] px-5 pt-32 sm:px-8 sm:pt-44">
+      <section id="competences" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-32 sm:px-8 sm:pt-44">
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
           <div>
             <Lines as="h2" className="font-display text-[40px] sm:text-[56px]" lines={['Domaines']} />
@@ -226,7 +276,7 @@ export function Home() {
       </section>
 
       {/* Education & languages */}
-      <section className="mx-auto max-w-[1400px] px-5 pt-32 sm:px-8 sm:pt-44">
+      <section id="formation" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-32 sm:px-8 sm:pt-44">
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-24">
           <Reveal>
             <h2 className="text-[14px] text-muted">Formation</h2>

@@ -6,14 +6,16 @@ C'est aussi un projet pour moi : j'ai voulu apprendre à construire un vrai site
 
 ## Ce qu'il y a sur le site
 
-- Une page d'accueil avec mon nom, une courte présentation, mes domaines techniques et mes certifications.
-- La section **Projets** avec **BENA**, une boutique en ligne pour une ferme familiale du Cap Bon.
-- Une page **Parcours** pour la formation, les langues et les centres d'intérêt.
-- Un bouton pour passer du thème sombre au thème clair.
-- Un bouton pour remonter en haut de la page.
-- Un formulaire de contact.
+Le site tient sur une seule page, avec un menu qui pointe vers chaque section :
 
-Le site est en français. Sur mobile, le menu se range dans un bouton et le formulaire s'affiche correctement.
+- L'en-tête avec ma photo, mon nom et une courte présentation.
+- **Formation** : le baccalauréat professionnel, les langues et les certifications.
+- **Expériences & stages** : mon objectif de premier stage et mon projet BENA.
+- **Compétences** : mes domaines techniques, affichés avec une animation au défilement.
+- **Projets** : **BENA**, une boutique en ligne pour une ferme familiale du Cap Bon.
+- **Contact** : mon adresse e-mail et un formulaire de contact.
+
+J'ai aussi ajouté un bouton pour passer du thème sombre au thème clair et un bouton pour remonter en haut de la page. Le site est en français. Sur mobile, le menu se range dans un bouton et le formulaire s'affiche correctement.
 
 ## Les fichiers importants
 
