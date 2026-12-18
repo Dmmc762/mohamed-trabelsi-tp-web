@@ -31,5 +31,5 @@ Le site est publié avec GitHub Pages, depuis la branche `main`.
 ## Auteur
 
 Mohamed Trabelsi — ESEN Manouba, cybersécurité et informatique de gestion.  
-GitHub : https://github.com/Dmmc762
+GitHub : https://github.com/mohamedtrabelsi729
 ```
